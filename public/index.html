@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythm - Master Your Digital Life</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- WELCOME PAGE -->
+        <div id="welcomePage" class="page active">
+            <nav class="navbar">
+                <div class="nav-brand">Rhythm</div>
+            </nav>
+
+            <div class="welcome-container">
+                <div class="welcome-content">
+                    <h1>Welcome to Rhythm</h1>
+                    <p class="tagline">Master Your Digital Life</p>
+                    <p class="description">Take control of your digital habits. Build better routines. Reclaim your time.</p>
+                    
+                    <button class="btn btn-primary" onclick="startRhythm()">
+                        Get Started
+                    </button>
+                </div>
+                <div class="welcome-visual">
+                    <div class="visual-element">♫</div>
+                </div>
+            </div>
+
+            <div class="welcome-features">
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Build Habits</h3>
+                    <p>Create positive habits and track them</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🚫</div>
+                    <h3>Block Sites</h3>
+                    <p>Block distracting websites automatically</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📖</div>
+                    <h3>Read Stories</h3>
+                    <p>Get inspired by real recovery stories</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>Track Progress</h3>
+                    <p>Monitor your streaks and achievements</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD PAGE -->
+        <div id="dashboardPage" class="page">
+            <nav class="navbar">
+                <div class="nav-brand">♫ Rhythm</div>
+                <div class="nav-menu">
+                    <a href="#" onclick="showPage('dashboardPage')" class="nav-link active" data-page="dashboard">Dashboard</a>
+                    <a href="#" onclick="showPage('habitsPage')" class="nav-link" data-page="habits">Habits</a>
+                    <a href="#" onclick="showPage('blockingPage')" class="nav-link" data-page="blocking">Blocking</a>
+                    <a href="#" onclick="showPage('readPage')" class="nav-link" data-page="read">Read</a>
+                    <a href="#" onclick="showPage('analyticsPage')" class="nav-link" data-page="analytics">Analytics</a>
+                </div>
+            </nav>
+
+            <div class="dashboard-container">
+                <h2>Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-value" id="activeHabits">0</div>
+                        <div class="stat-label">Active Habits</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value" id="completions">0</div>
+                        <div class="stat-label">Completions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🚫</div>
+                        <div class="stat-value" id="blockedCount">0</div>
+                        <div class="stat-label">Sites Blocked</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🛡️</div>
+                        <div class="stat-value" id="blockedAttempts">0</div>
+                        <div class="stat-label">Blocked Attempts</div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="btn btn-primary" onclick="showPage('habitsPage')">+ Create Habit</button>
+                    <button class="btn btn-primary" onclick="showPage('blockingPage')">+ Block Site</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- HABITS PAGE -->
+        <div id="habitsPage" class="page">
+            <nav class="navbar">
+                <div class="nav-brand">♫ Rhythm</div>
+                <div class="nav-menu">
+                    <a href="#" onclick="showPage('dashboardPage')" class="nav-link" data-page="dashboard">Dashboard</a>
+                    <a href="#" onclick="showPage('habitsPage')" class="nav-link active" data-page="habits">Habits</a>
+                    <a href="#" onclick="showPage('blockingPage')" class="nav-link" data-page="blocking">Blocking</a>
+                    <a href="#" onclick="showPage('readPage')" class="nav-link" data-page="read">Read</a>
+                    <a href="#" onclick="showPage('analyticsPage')" class="nav-link" data-page="analytics">Analytics</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <h2>Build Your Habits</h2>
+                <button class="btn btn-primary" onclick="showModal('habitModal')">+ New Habit</button>
+                <div id="habitsList" class="habits-list"></div>
+            </div>
+        </div>
+
+        <!-- BLOCKING PAGE -->
+        <div id="blockingPage" class="page">
+            <nav class="navbar">
+                <div class="nav-brand">♫ Rhythm</div>
+                <div class="nav-menu">
+                    <a href="#" onclick="showPage('dashboardPage')" class="nav-link" data-page="dashboard">Dashboard</a>
+                    <a href="#" onclick="showPage('habitsPage')" class="nav-link" data-page="habits">Habits</a>
+                    <a href="#" onclick="showPage('blockingPage')" class="nav-link active" data-page="blocking">Blocking</a>
+                    <a href="#" onclick="showPage('readPage')" class="nav-link" data-page="read">Read</a>
+                    <a href="#" onclick="showPage('analyticsPage')" class="nav-link" data-page="analytics">Analytics</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <h2>Site Blocking</h2>
+                
+                <div class="blocking-section">
+                    <h3>Install Chrome Extension</h3>
+                    <p>Get automatic blocking with our browser extension</p>
+                    <button class="btn btn-primary" onclick="installExtension()">Install Extension</button>
+                </div>
+
+                <div class="blocking-section">
+                    <h3>Default Blocked Sites</h3>
+                    <p class="info-text">Adult content sites (automatically blocked)</p>
+                    <div id="defaultSitesList" class="sites-list"></div>
+                </div>
+
+                <div class="blocking-section">
+                    <h3>Add Custom Blocked Sites</h3>
+                    <button class="btn btn-primary" onclick="showModal('blockModal')">+ Add Site</button>
+                    <div id="customSitesList" class="sites-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- READ PAGE -->
+        <div id="readPage" class="page">
+            <nav class="navbar">
+                <div class="nav-brand">♫ Rhythm</div>
+                <div class="nav-menu">
+                    <a href="#" onclick="showPage('dashboardPage')" class="nav-link" data-page="dashboard">Dashboard</a>
+                    <a href="#" onclick="showPage('habitsPage')" class="nav-link" data-page="habits">Habits</a>
+                    <a href="#" onclick="showPage('blockingPage')" class="nav-link" data-page="blocking">Blocking</a>
+                    <a href="#" onclick="showPage('readPage')" class="nav-link active" data-page="read">Read</a>
+                    <a href="#" onclick="showPage('analyticsPage')" class="nav-link" data-page="analytics">Analytics</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <h2>Recovery Stories</h2>
+                <p class="section-description">Read real stories from people who've regained control of their lives</p>
+                <div id="testimonialsList" class="testimonials-list"></div>
+            </div>
+        </div>
+
+        <!-- ANALYTICS PAGE -->
+        <div id="analyticsPage" class="page">
+            <nav class="navbar">
+                <div class="nav-brand">♫ Rhythm</div>
+                <div class="nav-menu">
+                    <a href="#" onclick="showPage('dashboardPage')" class="nav-link" data-page="dashboard">Dashboard</a>
+                    <a href="#" onclick="showPage('habitsPage')" class="nav-link" data-page="habits">Habits</a>
+                    <a href="#" onclick="showPage('blockingPage')" class="nav-link" data-page="blocking">Blocking</a>
+                    <a href="#" onclick="showPage('readPage')" class="nav-link" data-page="read">Read</a>
+                    <a href="#" onclick="showPage('analyticsPage')" class="nav-link active" data-page="analytics">Analytics</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <h2>Your Progress</h2>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Habit Streaks</h3>
+                        <div id="streaksList" class="streaks-list"></div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Completion Rate</h3>
+                        <div id="completionStats" class="stats-details"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOCKED PAGE (shown when site is accessed) -->
+        <div id="blockedPage" class="page">
+            <div class="blocked-container">
+                <div class="blocked-card">
+                    <div class="blocked-icon">🛑</div>
+                    <h1>This Site is Blocked</h1>
+                    <p id="blockedSiteName">Site blocked</p>
+                    <p class="blocked-message">You're taking control. Great decision!</p>
+                    
+                    <div class="blocked-actions">
+                        <button class="btn btn-primary" onclick="goBack()">Go Back</button>
+                        <button class="btn btn-secondary" onclick="showPage('readPage')">Read Recovery Stories</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+
+    <!-- Habit Modal -->
+    <div id="habitModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('habitModal')">&times;</span>
+            <h2>Create New Habit</h2>
+            <form id="habitForm" onsubmit="createHabit(event)">
+                <div class="form-group">
+                    <label>Habit Name</label>
+                    <input type="text" id="habitName" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="habitCategory" required>
+                        <option value="health">Health & Fitness</option>
+                        <option value="productivity">Productivity</option>
+                        <option value="learning">Learning</option>
+                        <option value="mindfulness">Mindfulness</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Daily Goal</label>
+                    <input type="number" id="habitGoal" min="1" max="10" value="1" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Create Habit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Block Site Modal -->
+    <div id="blockModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('blockModal')">&times;</span>
+            <h2>Block a Website</h2>
+            <form id="blockForm" onsubmit="addBlockedSite(event)">
+                <div class="form-group">
+                    <label>Website URL</label>
+                    <input type="text" id="blockUrl" placeholder="example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="blockCategory" required>
+                        <option value="social">Social Media</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Block Site</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

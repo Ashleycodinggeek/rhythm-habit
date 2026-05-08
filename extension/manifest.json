@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Rhythm - Site Blocker",
+  "version": "1.0.0",
+  "description": "Block distracting sites and stay in rhythm",
+  "permissions": [
+    "storage",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Rhythm - Site Blocker"
+  },
+  "icons": {
+    "16": "images/icon-16.png",
+    "48": "images/icon-48.png",
+    "128": "images/icon-128.png"
+  }
+}
